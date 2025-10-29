@@ -39,3 +39,20 @@ dist/
 # Test artifacts
 reports/
 *.coverage
+
+# Node.js
+frontend/node_modules/
+frontend/.npm/
+frontend/package-lock.json
+
+# Frontend build artifacts
+frontend/dist/
+frontend/build/
+frontend/.cache/
+frontend/.next/
+frontend/out/
+
+# Puppeteer / Chromium
+frontend/.local-chromium/
+frontend/.puppeteer/
+puppeteer-debug.log

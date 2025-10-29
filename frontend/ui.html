@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Skill Endorsement Platform - UI</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background: #f6f7fb;
+                color: #333;
+                margin: 0;
+                padding: 20px;
+            }
+            h1,
+            h2 {
+                color: #222;
+            }
+            section {
+                background: white;
+                border-radius: 10px;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+                margin-bottom: 30px;
+            }
+            input,
+            button {
+                margin: 5px;
+                padding: 6px 10px;
+                border-radius: 5px;
+                border: 1px solid #ccc;
+            }
+            button {
+                cursor: pointer;
+                background: #0066ff;
+                color: white;
+                border: none;
+            }
+            button:hover {
+                background: #004bcc;
+            }
+            pre {
+                background: #f1f1f1;
+                padding: 10px;
+                border-radius: 5px;
+                white-space: pre-wrap;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Blockchain-Based Skill Endorsement Platform (UI)</h1>
+
+        <!-- Student Section -->
+        <section>
+            <h2>Student Operations</h2>
+            <div>
+                <input id="stu_id" type="number" placeholder="Student ID" />
+                <input id="stu_name" type="text" placeholder="Student Name" />
+            </div>
+            <div>
+                <button onclick="createStudent()">Create</button>
+                <button onclick="getStudent()">Get</button>
+                <button onclick="updateStudent()">Update</button>
+                <button onclick="deleteStudent()">Delete</button>
+            </div>
+            <h3>Response:</h3>
+            <pre id="student_output"></pre>
+        </section>
+
+        <!-- Certificate Section -->
+        <section>
+            <h2>Certificate Operations</h2>
+            <div>
+                <input
+                    id="cert_id"
+                    type="number"
+                    placeholder="Certificate ID"
+                />
+                <input
+                    id="cert_stu_id"
+                    type="number"
+                    placeholder="Student ID"
+                />
+                <input id="cert_title" type="text" placeholder="Title" />
+                <input id="cert_issuer" type="text" placeholder="Issuer" />
+            </div>
+            <div>
+                <button onclick="createCert()">Create</button>
+                <button onclick="getCert()">Get</button>
+                <button onclick="updateCert()">Update</button>
+                <button onclick="deleteCert()">Delete</button>
+            </div>
+            <h3>Response:</h3>
+            <pre id="cert_output"></pre>
+        </section>
+
+        <script>
+            const API_BASE = "http://127.0.0.1:8000";
+
+            async function handleResponse(res) {
+                const output = await res.text();
+                try {
+                    return JSON.stringify(JSON.parse(output), null, 2);
+                } catch {
+                    return output;
+                }
+            }
+
+            // ---- STUDENT API ----
+            async function createStudent() {
+                const id = parseInt(document.getElementById("stu_id").value);
+                const name = document.getElementById("stu_name").value;
+                const res = await fetch(`${API_BASE}/students`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ id, name }),
+                });
+                document.getElementById("student_output").textContent =
+                    await handleResponse(res);
+            }
+
+            async function getStudent() {
+                const id = document.getElementById("stu_id").value;
+                const res = await fetch(`${API_BASE}/students/${id}`);
+                document.getElementById("student_output").textContent =
+                    await handleResponse(res);
+            }
+
+            async function updateStudent() {
+                const id = parseInt(document.getElementById("stu_id").value);
+                const name = document.getElementById("stu_name").value;
+                const res = await fetch(`${API_BASE}/students/${id}`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ id, name }),
+                });
+                document.getElementById("student_output").textContent =
+                    await handleResponse(res);
+            }
+
+            async function deleteStudent() {
+                const id = document.getElementById("stu_id").value;
+                const res = await fetch(`${API_BASE}/students/${id}`, {
+                    method: "DELETE",
+                });
+                document.getElementById("student_output").textContent =
+                    await handleResponse(res);
+            }
+
+            // ---- CERTIFICATE API ----
+            async function createCert() {
+                const id = parseInt(document.getElementById("cert_id").value);
+                const student_id = parseInt(
+                    document.getElementById("cert_stu_id").value
+                );
+                const title = document.getElementById("cert_title").value;
+                const issuer = document.getElementById("cert_issuer").value;
+                const res = await fetch(`${API_BASE}/certificates`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ id, student_id, title, issuer }),
+                });
+                document.getElementById("cert_output").textContent =
+                    await handleResponse(res);
+            }
+
+            async function getCert() {
+                const id = document.getElementById("cert_id").value;
+                const res = await fetch(`${API_BASE}/certificates/${id}`);
+                document.getElementById("cert_output").textContent =
+                    await handleResponse(res);
+            }
+
+            async function updateCert() {
+                const id = parseInt(document.getElementById("cert_id").value);
+                const student_id = parseInt(
+                    document.getElementById("cert_stu_id").value
+                );
+                const title = document.getElementById("cert_title").value;
+                const issuer = document.getElementById("cert_issuer").value;
+                const res = await fetch(`${API_BASE}/certificates/${id}`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ id, student_id, title, issuer }),
+                });
+                document.getElementById("cert_output").textContent =
+                    await handleResponse(res);
+            }
+
+            async function deleteCert() {
+                const id = document.getElementById("cert_id").value;
+                const res = await fetch(`${API_BASE}/certificates/${id}`, {
+                    method: "DELETE",
+                });
+                document.getElementById("cert_output").textContent =
+                    await handleResponse(res);
+            }
+        </script>
+    </body>
+</html>
